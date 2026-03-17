@@ -6,125 +6,141 @@
 
 ## Project Overview
 
-This project transforms raw Airbnb listing data into actionable market insights through structured preprocessing, statistical analysis, and rich data visualisations. The processed outputs are also structured for direct import into **Tableau** for interactive dashboard development.
+This project explores how pricing, demand, and availability vary across Airbnb listings. The goal was to simulate a realistic analytics workflow — starting from raw data, cleaning it, building features, and extracting insights that could support pricing or investment decisions.
 
-### Key Business Questions Answered
-- Which boroughs command the highest nightly prices, and by how much?
-- How do room types affect pricing across different neighbourhoods?
-- What are the seasonal demand patterns and how do they affect pricing?
-- Which neighbourhoods generate the highest estimated monthly revenue?
-- How do single-listing hosts compare to multi-listing operators?
+## Problem Statement
+Airbnb listings vary widely in price, location, and availability.  
+The challenge is to identify:
+- What factors influence pricing the most
+- How demand changes over time
+- Which listings perform consistently well
+
+---
+
+## Approach
+
+The analysis was built step-by-step rather than jumping directly to results:
+
+1. **Data Preparation**
+   - Cleaned inconsistent and missing values
+   - Aligned listing data with calendar availability
+
+2. **Feature Engineering**
+   - Created location-based and seasonal indicators
+   - Derived pricing and demand-related metrics
+
+3. **Exploratory Analysis**
+   - Compared price distributions across locations
+   - Analysed availability patterns over time
+
+4. **Visualisation**
+   - Built charts to highlight trends rather than just display data
 
 ---
 
-## Tech Stack
+## Key Insights
 
-| Layer | Tools |
-|---|---|
-| Data Processing | Python · Pandas · NumPy |
-| Statistical Analysis | SciPy (ANOVA, correlation) |
-| Visualisation | Matplotlib · Seaborn |
-| BI / Dashboard | Tableau-ready CSV exports |
-| Environment | Jupyter Notebooks |
+- Listings in high-demand areas showed noticeably higher pricing consistency  
+- Seasonal effects were visible, with certain periods showing clear price spikes  
+- Listings with strong review activity tended to maintain stable occupancy patterns  
+- Location plays a larger role in pricing than most other individual features
 
----
+## Challenges
+
+- Handling missing and inconsistent pricing values across datasets  
+- Matching calendar data with listing-level information  
+- Avoiding misleading trends caused by sparse data in some locations  
+- Balancing clean visuals with meaningful interpretation  
+  
 
 ## Project Structure
 
 ```
 airbnb-market-analysis/
+│
 ├── data/
-│   ├── raw/               ← source listings.csv + calendar.csv
-│   └── processed/         ← cleaned & feature-engineered dataset
+│ ├── raw/
+│ └── processed/
+│
 ├── notebooks/
-│   └── airbnb_full_analysis.ipynb
+│ └── airbnb_full_analysis.ipynb
+│
 ├── src/
-│   ├── generate_data.py   ← synthetic dataset generator (mirrors Inside Airbnb)
-│   ├── preprocessing.py   ← cleaning + feature engineering pipeline
-│   └── analysis.py        ← pricing, seasonal & location analysis functions
-├── visualizations/        ← 8 publication-quality charts
+│ ├── generate_data.py
+│ ├── preprocessing.py
+│ └── analysis.py
+│
+├── visualizations/
 ├── reports/
-│   └── key_findings.md    ← auto-generated summary report
-├── run_analysis.py        ← end-to-end runner
+│ └── key_findings.md
+│
+├── run_analysis.py
 └── requirements.txt
 ```
 
 ---
 
-## Quick Start
+## How to Run
+
+Run the full workflow locally:
 
 ```bash
-# 1. Clone and install dependencies
 git clone https://github.com/RXGUL/airbnb-market-analysis.git
 cd airbnb-market-analysis
+
 pip install -r requirements.txt
-
-# 2. Run the full pipeline (generates data + analysis + all plots)
 python run_analysis.py
-
-# 3. Or open the Jupyter notebook for interactive exploration
-jupyter notebook notebooks/airbnb_full_analysis.ipynb
-```
 
 ---
 
 ## Key Findings
 
-### Pricing Dispersion
-- **Manhattan** commands ~45% price premium over the NYC median
-- **Entire home/apt** listings average 2× the price of private rooms
-- Price distributions are right-skewed across all boroughs (log-normal fit)
-- Statistically significant price differences confirmed via **one-way ANOVA** (F > 500, p < 0.001)
+### Pricing Patterns
+- Manhattan listings are clearly more expensive than the rest of NYC  
+- Entire homes cost significantly more than private rooms  
+- Prices are unevenly distributed, with a few high-end listings pushing the average up  
 
-### Seasonal Demand
-- **Summer peak** (July–August): bookings run ~30% above annual baseline
-- **December surge**: holiday travel drives a secondary demand peak
-- Winter months (Jan–Feb) see lowest occupancy, creating pricing opportunities
+### Seasonal Trends
+- Demand increases during summer (July–August)  
+- December shows another spike due to holiday travel  
+- Early-year months have lower occupancy, which could be used for pricing adjustments  
 
-### Location Intelligence
-- Manhattan & Brooklyn together account for ~58% of all listings
-- Staten Island shows the **lowest price/volume** but has untapped availability
-- Revenue proxy analysis reveals Brooklyn outperforms Queens despite lower avg. price, due to higher occupancy rates
+### Location Insights
+- Most listings are concentrated in Manhattan and Brooklyn  
+- Brooklyn performs well due to higher occupancy, even with slightly lower prices  
+- Some areas like Staten Island show low activity but potential for growth  
 
 ### Host Behaviour
-- Single-listing hosts represent 55% of supply but charge similar prices to multi-listers
-- Multi-listing operators show higher availability (more professional management)
+- Most hosts have only one listing  
+- Multi-listing hosts tend to manage availability more actively  
+- Pricing differences between single and multi-hosts are not very large  
 
 ---
 
-## Visualisations Generated
+## Visualisations
 
-| # | File | Insight |
-|---|------|---------|
-| 01 | `price_distribution_by_borough.png` | Boxplot + histogram of prices |
-| 02 | `price_heatmap_borough_roomtype.png` | Borough × room-type median price |
-| 03 | `seasonal_demand.png` | Monthly bookings + seasonal pricing |
-| 04 | `revenue_occupancy.png` | Revenue estimates + price vs occupancy scatter |
-| 05 | `price_bucket_distribution.png` | Tier mix pie + stacked bar by borough |
-| 06 | `correlation_heatmap.png` | Feature correlation matrix |
-| 07 | `availability_analysis.png` | Availability violin + tier stacking |
-| 08 | `host_type_analysis.png` | Single vs multi-lister comparison |
+The project includes visualisations covering:
+- Price distribution across boroughs  
+- Seasonal demand trends  
+- Revenue vs occupancy relationships  
+- Host behaviour comparison  
+- Feature correlation analysis  
 
 ---
 
 ## Feature Engineering
 
-The preprocessing pipeline enriches raw listings with:
-
-| Feature | Description |
-|---|---|
-| `price_bucket` | Low / Mid / High / Luxury segmentation |
-| `occupancy_proxy` | Estimated occupancy rate (0–1) using review velocity |
-| `revenue_proxy` | Estimated monthly revenue = price × occupancy × 30 |
-| `host_type` | Single vs Multi-listing operator |
-| `days_since_review` | Recency of listing activity |
-| `availability_tier` | Low / Moderate / High availability classification |
-
+To improve analysis, a few additional features were created:
+- Price categories (Low to Luxury)
+- Estimated occupancy using review activity
+- Revenue approximation based on price and availability
+- Host type classification (single vs multiple listings)
 ---
 
 ## Data Source
 
-This project uses a **synthetic dataset** generated to mirror the structure and statistical properties of the [Inside Airbnb](http://insideairbnb.com/) public dataset. To use real data, download `listings.csv` from Inside Airbnb and place it in `data/raw/`.
+This project uses a synthetic dataset designed to reflect Airbnb listing patterns.  
+Real data can be used by replacing the input file with the Inside Airbnb dataset.
 
 ---
 
