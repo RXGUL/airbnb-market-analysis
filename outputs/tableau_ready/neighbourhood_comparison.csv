@@ -1,0 +1,8 @@
+neighbourhood_group,total_listings,median_price,mean_price,avg_availability,avg_min_nights,avg_reviews,dominant_room_type,dominant_room_pct,median_monthly_revenue_proxy
+Manhattan,6015,146.0,141.61,180.97,5.16,199.08,Entire home/apt,51.8,1629.75
+Williamsburg,990,113.0,109.21,183.85,5.23,196.03,Entire home/apt,51.4,1334.8
+Brooklyn,4930,97.0,94.24,182.5,5.25,202.63,Entire home/apt,50.9,1114.84
+Astoria,1001,73.0,71.78,183.95,5.14,194.68,Entire home/apt,54.3,848.0
+Queens,4088,65.0,62.97,184.46,5.07,199.63,Entire home/apt,52.2,754.33
+Staten Island,981,56.0,54.64,179.28,5.26,204.88,Entire home/apt,50.8,614.25
+Bronx,1995,50.0,47.67,182.04,5.21,200.53,Entire home/apt,51.3,560.5
