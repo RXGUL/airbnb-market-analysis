@@ -55,7 +55,7 @@ airbnb-market-analysis/
 
 ```bash
 # 1. Clone and install dependencies
-git clone https://github.com/YOUR_USERNAME/airbnb-market-analysis.git
+git clone https://github.com/RXGUL/airbnb-market-analysis.git
 cd airbnb-market-analysis
 pip install -r requirements.txt
 
