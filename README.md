@@ -146,6 +146,6 @@ Real data can be used by replacing the input file with the Inside Airbnb dataset
 
 ## Author
 
-**Ragul Velmurugan**  
+Ragul Velmurugan 
 MS in Business Analytics & AI · University of Texas at Dallas  
 [LinkedIn](#) · [Portfolio](#) · [GitHub](#)
